@@ -159,8 +159,10 @@ def _compute_mutual_information(prob_dist: Any) -> float:
     if prob_dist is None:
         return 0.0
 
-    if hasattr(prob_dist, "tolist"):
+    if hasattr(prob_dist, "tolist") or isinstance(prob_dist, (list, tuple)):
         arr = np.asarray(prob_dist, dtype=float).flatten()
+        if arr.size < 2:
+            return 0.0
         normalized_prob_dist = {format(i, f"0{int(np.log2(len(arr)))}b"): p for i, p in enumerate(arr) if p > 0}
     elif isinstance(prob_dist, dict):
         normalized_prob_dist = {str(k): float(v) for k, v in prob_dist.items() if float(v) > 0}
