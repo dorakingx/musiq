@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/musiq_favicon.png" alt="Musiq" width="120">
+  <img src="images/musiq-logo-banner.png" alt="Musiq" width="100%">
 </p>
 
 <h3 align="center">Quantum Sonic Studio</h3>
