@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/musiq_logo_v2.png" alt="Musiq" width="200">
+  <img src="public/musiq_favicon.png" alt="Musiq" width="120">
 </p>
 
 <h3 align="center">Quantum Sonic Studio</h3>
@@ -24,53 +24,14 @@
 - **Render audio** on the local ideal simulator, or request the IonQ simulator / QPU.
 - **Listen and inspect**: play or download the WAV, see the waveform and spectrum, and open **Analysis** for the spectral report and session log.
 
-## Try it in 30 seconds
-
-1. Open **https://musiquantum.vercel.app/**.
-2. Pick **Bell State (2Q)** under **Load example** and press **Generate audio**. You hear two tones, 110 Hz and 146.83 Hz.
-3. Switch to **GHZ State (3Q)**: the second tone becomes 220 Hz, an octave above the first.
-4. Try **Example IQP (4Q)**: all 16 basis states sound at once, so the spectrum gets dense.
-
-| Visual editor (Example IQP, 4Q) | Code (QASM) view | Analysis panel (Bell run) |
-| --- | --- | --- |
-| ![Example IQP circuit on the visual lattice with its waveform and spectrum](images/app-iqp-visual.jpg) | ![The same circuit in the OpenQASM 2.0 code view](images/app-iqp-qasm.jpg) | ![Analysis panel with the spectral report and session log](images/app-analysis-drawer.jpg) |
-
-## How a circuit becomes sound
-
-1. The circuit (visual or QASM) goes to `POST /api/generate_audio`.
-2. Measurements are removed and the **ideal statevector** is computed with Qiskit.
-3. Each basis state with a non-negligible amplitude becomes **one voice**:
-   - **pitch** from the basis-state index, using a 22-note palette (110–880 Hz; indices 22–43 repeat it, higher indices go up one or two octaves);
-   - **loudness** from the amplitude;
-   - **start phase** from the complex phase.
-4. The voices are summed, given an envelope and a 6 kHz low-pass filter, and returned as a WAV with waveform, spectrum and analysis data.
-
-```python
-# musiq/modules/generator.py — one voice per basis state
-harmonic_mix = (
-    0.7 * np.sin(2 * np.pi * freq * t + phase) +
-    0.2 * np.sin(2 * np.pi * freq * 2 * t + phase * 1.5) +
-    0.1 * np.sin(2 * np.pi * freq * 3 * t + phase * 2.0)
-)
-```
-
-| Example | Basis states with amplitude | What you hear |
-| --- | --- | --- |
-| Bell (2Q) | \|00⟩, \|11⟩ | 110.00 Hz + 146.83 Hz |
-| GHZ (3Q) | \|000⟩, \|111⟩ | 110.00 Hz + 220.00 Hz (an octave) |
-| Example IQP (4Q) | all 16 | a dense chord |
-
-The mapping is an artistic design choice. It reflects which basis states carry amplitude, not a measure of entanglement.
-
-<details>
-<summary><b>End-to-end workflow diagram</b></summary>
+## End-to-End Workflow
 
 ```mermaid
 flowchart TB
     subgraph Build["① Build Circuit"]
         V[Visual editor<br/>H · CNOT · CZ · …]
         Q[Code view<br/>OpenQASM 2.0]
-        T[Example menu<br/>Bell · GHZ · IQP · …]
+        T[Template catalog<br/>Bell · GHZ · IQP · …]
     end
 
     subgraph API["② API Layer"]
@@ -110,7 +71,43 @@ flowchart TB
     A --> N
 ```
 
-</details>
+## Try it in 30 seconds
+
+1. Open **https://musiquantum.vercel.app/**.
+2. Pick **Bell State (2Q)** under **Load example** and press **Generate audio**. You hear two tones, 110 Hz and 146.83 Hz.
+3. Switch to **GHZ State (3Q)**: the second tone becomes 220 Hz, an octave above the first.
+4. Try **Example IQP (4Q)**: all 16 basis states sound at once, so the spectrum gets dense.
+
+| Visual editor (Example IQP, 4Q) | Code (QASM) view | Analysis panel (Bell run) |
+| --- | --- | --- |
+| ![Example IQP circuit on the visual lattice with its waveform and spectrum](images/app-iqp-visual.jpg) | ![The same circuit in the OpenQASM 2.0 code view](images/app-iqp-qasm.jpg) | ![Analysis panel with the spectral report and session log](images/app-analysis-drawer.jpg) |
+
+## How a circuit becomes sound
+
+1. The circuit (visual or QASM) goes to `POST /api/generate_audio`.
+2. Measurements are removed and the **ideal statevector** is computed with Qiskit.
+3. Each basis state with a non-negligible amplitude becomes **one voice**:
+   - **pitch** from the basis-state index, using a 22-note palette (110–880 Hz; indices 22–43 repeat it, higher indices go up one or two octaves);
+   - **loudness** from the amplitude;
+   - **start phase** from the complex phase.
+4. The voices are summed, given an envelope and a 6 kHz low-pass filter, and returned as a WAV with waveform, spectrum and analysis data.
+
+```python
+# musiq/modules/generator.py — one voice per basis state
+harmonic_mix = (
+    0.7 * np.sin(2 * np.pi * freq * t + phase) +
+    0.2 * np.sin(2 * np.pi * freq * 2 * t + phase * 1.5) +
+    0.1 * np.sin(2 * np.pi * freq * 3 * t + phase * 2.0)
+)
+```
+
+| Example | Basis states with amplitude | What you hear |
+| --- | --- | --- |
+| Bell (2Q) | \|00⟩, \|11⟩ | 110.00 Hz + 146.83 Hz |
+| GHZ (3Q) | \|000⟩, \|111⟩ | 110.00 Hz + 220.00 Hz (an octave) |
+| Example IQP (4Q) | all 16 | a dense chord |
+
+The mapping is an artistic design choice. It reflects which basis states carry amplitude, not a measure of entanglement.
 
 ## Settings
 
