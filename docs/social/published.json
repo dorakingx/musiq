@@ -1,0 +1,39 @@
+{
+  "recorded_at": "2026-12-15T05:23:53Z",
+  "entries": [
+    {
+      "platform": "devto",
+      "account": "doraking",
+      "url": "https://dev.to/doraking/musiq-what-a-quantum-circuit-sounds-like-and-what-it-doesnt-yet-4b24",
+      "time": "2026-12-15T05:20Z (approx., from publish click)",
+      "text_sha256": "654afeae91b3ad643f4f0c14aca48d17e10c1e1faf6fdc0a6dec1e471ead4e84",
+      "cover": "https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/1r95bon3e7sso9afr3a4.jpg (DEV Generate Image)",
+      "ai_disclosure": "Fully Autonomous",
+      "verified": "logged-out curl 200, title present, og:image = generated cover, no Liquid error"
+    },
+    {
+      "platform": "bluesky",
+      "account": "doraking.bsky.social",
+      "url": "https://bsky.app/profile/doraking.bsky.social/post/3n4opfbsuk22i",
+      "time": "2026-12-15T05:22:03Z",
+      "text_sha256": "5c730368b4d4013c7f85c8304109f5f33cb767aff03d2e39162b619678111c75",
+      "verified": "public API: text identical to posts.json, external embed = article URL with thumb"
+    },
+    {
+      "platform": "x",
+      "account": "dorakingxyz",
+      "url": "https://x.com/dorakingxyz/status/2132707933922500996",
+      "time": "2026-12-15T05:22:49Z",
+      "text_sha256": "a99824435ff30744630b762e2f5f6e2ffa5cf1df5f805974665d626180500b43",
+      "verified": "post page (signed in): text matches, link card present; logged-out HTTP 200"
+    },
+    {
+      "platform": "substack_note",
+      "account": "doraking",
+      "url": "https://substack.com/@doraking/note/c-413065733",
+      "time": "2026-12-15T05:23:40Z",
+      "text_sha256": "afa720bdad5ac3d0968475e06706eebdb4fed25db8470d1f18fcfd11dc149aa7",
+      "verified": "profile feed API: note present with link attachment to article; logged-out HTTP 200; Substack converted apostrophes to typographic quotes"
+    }
+  ]
+}

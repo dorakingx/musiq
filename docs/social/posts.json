@@ -1,0 +1,12 @@
+{
+  "article_url": "https://dev.to/doraking/musiq-what-a-quantum-circuit-sounds-like-and-what-it-doesnt-yet-4b24",
+  "posts": {
+    "x": "What does a Bell state sound like? In Musiq it's two tones, 110 Hz and 146.83 Hz: each basis state of a quantum circuit becomes a note.\n\nThe write-up also lists what my own code gets wrong, e.g. IonQ runs don't change the sound yet.\n\nhttps://dev.to/doraking/musiq-what-a-quantum-circuit-sounds-like-and-what-it-doesnt-yet-4b24\n\n#QuantumComputing",
+    "bluesky": "What does a Bell state sound like? In Musiq, two tones: 110 Hz and 146.83 Hz. Each basis state of a quantum circuit becomes a note.\n\nThe write-up also lists the gaps I found in my own code while fact-checking it, e.g. IonQ runs don't change the sound yet.\n\n#QuantumComputing",
+    "substack_note": "I wrote up Musiq, a browser studio that turns a quantum circuit's statevector into a WAV file. A Bell state becomes two tones (110 Hz and 146.83 Hz); a GHZ state becomes an octave.\n\nWhile checking the post against the code, I found gaps I'm listing openly: shots and IonQ runs don't change the sound yet, and one API metric always reads 0.\n\nhttps://dev.to/doraking/musiq-what-a-quantum-circuit-sounds-like-and-what-it-doesnt-yet-4b24"
+  },
+  "card": {
+    "title": "Musiq: what a quantum circuit sounds like, and what it doesn't (yet)",
+    "description": "A browser studio that turns a quantum circuit's statevector into a WAV file, plus the gaps I found in my own code while writing this up."
+  }
+}
