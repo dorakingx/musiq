@@ -14,15 +14,15 @@ I built it for the qollab creative program. This post explains how the circuit-t
 
 ## What it does
 
-![A 5-qubit circuit with H, X, Y, Z, T, S, CNOT, CZ and measurement gates](https://raw.githubusercontent.com/dorakingx/musiq/main/images/quantum_circuit.png)
-*A circuit in Musiq's earlier desktop circuit builder. The web editor uses the same gate set.*
+![The Musiq web app with the Bell State (2Q) example rendered: gate palette on the left, the circuit on the visual lattice, and the waveform, spectrum and audio player below](https://raw.githubusercontent.com/dorakingx/musiq/main/images/app-bell-rendered.jpg)
+*The live app after rendering the Bell State (2Q) example: build controls on the left, the circuit editor on the right, and the output (waveform, spectrum, player) below it.*
 
 The web app has two editors over the same circuit:
 
 - a **visual editor** for 2 to 10 qubits, with H, X, Y, Z, T, S, CNOT, CZ and measurement gates;
 - a **code view** that takes OpenQASM 2.0, so you can paste a circuit from elsewhere.
 
-A template catalog loads ready-made circuits such as Bell (2 qubits), GHZ (3 qubits) and an example IQP circuit (4 qubits). You set the duration (0.5 to 60 s), the sample rate (22,050, 44,100, 48,000 or 96,000 Hz), the number of shots (128 to 8,192) and a backend, then generate. You get a playable, downloadable WAV, a waveform and spectrum preview, a text report of spectral measurements (centroid, bandwidth, rolloff, non-stationarity, modulation, spectral entropy), and a session log.
+A **Load example** menu loads ready-made circuits such as Bell (2 qubits), GHZ (3 qubits) and an example IQP circuit (4 qubits). You set the duration (0.5 to 60 s), the sample rate (22,050, 44,100, 48,000 or 96,000 Hz), the number of shots (128 to 8,192) and a backend, then generate. You get a playable, downloadable WAV, a waveform and spectrum preview, a text report of spectral measurements (centroid, bandwidth, rolloff, non-stationarity, modulation, spectral entropy), and a session log. The last two open from the **Analysis** button.
 
 There are three backend choices: a local ideal simulator (the default), the IonQ simulator, and IonQ's QPU. The IonQ options need an `IONQ_API_KEY`; without one, the app falls back to the local simulator and writes a warning into the session log.
 
@@ -63,6 +63,9 @@ What this means for familiar states:
 - **Bell state.** Only |00⟩ and |11⟩ have amplitude, which are indices 0 and 3. You hear two equally loud tones, 110.00 Hz and 146.83 Hz.
 - **GHZ state.** Only |000⟩ and |111⟩, indices 0 and 7: 110.00 Hz and 220.00 Hz, an octave.
 - **Example IQP circuit.** All 16 basis states of the 4 qubits have amplitude, at two different levels, so you hear a dense chord.
+
+![The Example IQP (4Q) circuit in the visual editor, with a dense spectrum of many peaks in the output panel](https://raw.githubusercontent.com/dorakingx/musiq/main/images/app-iqp-visual.jpg)
+*Example IQP (4Q). Compare the spectrum with the Bell screenshot above: the Bell state shows six peaks (two tones, each with its 2nd and 3rd harmonic), while the IQP state fills the band with many more.*
 
 Two caveats. First, the phase is almost inaudible. It only shifts where each steady sine wave starts, so (|00⟩ + |11⟩)/√2 and (|00⟩ − |11⟩)/√2 sound the same: their spectral centroids are 142.6156 Hz and 142.6131 Hz. Second, the sound reflects which basis states carry amplitude, and how much, in the computational basis. It is not a measure of entanglement, and the mapping is a design choice, not physics. A different palette would give different music from the same state.
 
@@ -113,7 +116,7 @@ A few more points to be clear about:
 ## Try it
 
 1. Open https://musiquantum.vercel.app/.
-2. Load **Bell State (2Q)** from the templates, press **Generate audio**, and listen for the two tones.
+2. Pick **Bell State (2Q)** under **Load example**, press **Generate audio**, and listen for the two tones.
 3. Load **GHZ State (3Q)** and compare: the second tone moves up to the octave.
 4. Load **Example IQP (4Q)** for the denser sound.
 
