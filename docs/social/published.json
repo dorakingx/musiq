@@ -35,5 +35,20 @@
       "text_sha256": "afa720bdad5ac3d0968475e06706eebdb4fed25db8470d1f18fcfd11dc149aa7",
       "verified": "profile feed API: note present with link attachment to article; logged-out HTTP 200; Substack converted apostrophes to typographic quotes"
     }
+  ],
+  "edits": [
+    {
+      "platform": "devto",
+      "time": "2026-12-15 (after push of 807679d)",
+      "change": "Replaced desktop-GUI image with live web app screenshots (images/app-bell-rendered.jpg, images/app-iqp-visual.jpg); UI wording 'Load example', 'Analysis'; approved by Tomoya in chat ('すべて push')",
+      "verified": "logged-out 200, both images rendered (DEV re-hosted), no Liquid error, cover unchanged"
+    },
+    {
+      "platform": "devto",
+      "time": "2026-12-15T05:48:44Z",
+      "change": "Limits 5 updated: mutual-information bug fixed on 15 Dec 2026 (07a3617, deployed); closing paragraph no longer lists the fix; approved by Tomoya in chat ('更新して')",
+      "text_sha256": "164683e7f806190f65eb0a1e43d4ef7ca105dd37a2376fa03f6192593a3af038",
+      "verified": "logged-out 200, new text present, old text gone; live API returns MI 1.0 for Bell"
+    }
   ]
 }

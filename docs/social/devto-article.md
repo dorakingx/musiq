@@ -104,7 +104,7 @@ Fact-checking this post against the code turned up several things that are weake
 
 **4. Measurement gates don't affect the sound.** The simulator removes every measurement before computing the statevector, so an M gate, even in the middle of a circuit, changes nothing you hear.
 
-**5. A mutual-information field is always 0.** The API response includes a `mutual_information` value between the first and second halves of the bitstrings, computed from the probability distribution, and a `quantum_likelihood_score` defined as spectral entropy × (mutual information + 1). Neither appears in the UI report. The pipeline passes the probabilities as a Python list, but the function only accepts a NumPy array or a dict, so it returns 0.0 for every circuit. Called with the array, it returns 1.0 for both Bell and GHZ. Until that's fixed, the score just equals the spectral entropy.
+**5. A mutual-information field was always 0 (fixed on 15 Dec 2026).** The API response includes a `mutual_information` value between the first and second halves of the bitstrings, computed from the probability distribution, and a `quantum_likelihood_score` defined as spectral entropy × (mutual information + 1). Neither appears in the UI report. The pipeline passed the probabilities as a Python list, but the function only accepted a NumPy array or a dict, so it returned 0.0 for every circuit. After the fix, Bell and GHZ return 1.0 bit, as expected.
 
 A few more points to be clear about:
 
@@ -124,7 +124,7 @@ To run it locally, `npm install && npm run dev` starts the UI, and `npx vercel d
 
 {% embed https://github.com/dorakingx/musiq %}
 
-Next on my list are the mutual-information fix and wiring the measured-outcome paths into the web pipeline (probably with a redesign), so simulator and hardware runs can be compared by ear.
+Next on my list is wiring the measured-outcome paths into the web pipeline (probably with a redesign), so simulator and hardware runs can be compared by ear.
 
 ---
 
